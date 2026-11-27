@@ -88,7 +88,7 @@ export default async function OpenGraphImage() {
                 lineHeight: 1.2,
               }}
             >
-              Hire help or earn money near you
+              Book home services and daily essentials online
             </div>
 
             <div

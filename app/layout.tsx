@@ -12,9 +12,9 @@ import { DeferredClientWidgets } from "@/components/DeferredClientWidgets";
 // is incompatible with next/font's assetPrefix validation.
 
 export const metadata: Metadata = {
-   title: "ExtraHand – Hire Help or Earn Money Near You",
+   title: "ExtraHand – Book Home Services & Daily Essentials Online",
    description:
-      "Hire help or earn money near you. Get help, start earning, and get things done with ExtraHand.",
+      "Book home cleaning, plumbing, electrical, AC repair and other services online with ExtraHand. Get transparent fixed prices, hourly help and daily essentials.",
    keywords: "task marketplace, hire helper, get help, services, freelance, home services, India",
    authors: [{ name: "ExtraHand" }],
    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://extrahand.in"),
@@ -34,23 +34,23 @@ export const metadata: Metadata = {
       locale: "en_IN",
       url: "/",
       siteName: "ExtraHand",
-      title: "ExtraHand – Hire Help or Earn Money Near You",
-      description: "Connect with skilled helpers and get things done. Get help, hire services, and become a helper on ExtraHand.",
+      title: "ExtraHand – Book Home Services & Daily Essentials Online",
+      description: "Book home cleaning, plumbing, electrical, AC repair and other services online with ExtraHand. Get transparent fixed prices, hourly help and daily essentials.",
       images: [
          {
             url: "/opengraph-image",
             width: 1200,
             height: 630,
-            alt: "ExtraHand – Hire help or earn money near you",
+            alt: "ExtraHand – Book home services and daily essentials online",
             type: "image/png",
          },
       ],
    },
    twitter: {
       card: "summary_large_image",
-      title: "ExtraHand – Hire Help or Earn Money Near You",
+      title: "ExtraHand – Book Home Services & Daily Essentials Online",
       description:
-         "Hire help or earn money near you. Find helpers, get help, and get things done with ExtraHand.",
+         "Book home cleaning, plumbing, electrical, AC repair and other services online with ExtraHand. Get transparent fixed prices, hourly help and daily essentials.",
       images: ["/opengraph-image"],
       creator: "@ExtraHand",
       site: "@ExtraHand",

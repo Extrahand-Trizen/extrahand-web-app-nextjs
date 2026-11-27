@@ -72,14 +72,17 @@ export function HeroSection() {
             <h1
                className="text-3xl md:text-4xl lg:text-5xl font-semibold text-white mb-3 leading-tight tracking-tight"
             >
-               ExtraHand – Your Trusted Partner for Home Services & Daily Essentials
+               Book Home Services, Hourly Help & Daily Essentials Online with ExtraHand
             </h1>
 
             <p
                className="text-sm md:text-lg text-white/90 mb-5 font-medium"
             >
-               Book trusted professionals for home services and shop groceries,
-               fruits, vegetables and everyday essentials with ExtraHand.
+               Get everyday tasks done with ExtraHand. Book home cleaning, plumbing, electrical repairs, AC services, painting, carpentry and other local services at transparent fixed prices. Need additional help at home? Choose hourly assistance from available options. You can also shop for groceries and daily essentials through ExtraMart.
+            </p>
+
+            <p className="mb-5 text-sm font-medium text-white/90 md:text-base">
+               Select your location, choose the service you need and book online with ExtraHand.
             </p>
 
             <HeroSearchFormLazy />

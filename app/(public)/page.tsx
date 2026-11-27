@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { HeroSection } from "@/components/landing/HeroSection";
 import { SocialProofBar } from "@/components/landing/SocialProofBar";
+import { ServicesHourlySection } from "@/components/landing/ServicesHourlySection";
 
 const WhyDifferentSection = dynamic(
    () => import("@/components/landing/WhyDifferentSection")
@@ -26,11 +27,14 @@ const TestimonialsSection = dynamic(
 );
 
 const FAQSection = dynamic(() => import("@/components/landing/FAQSection"));
+const LocationSelectorSection = dynamic(
+   () => import("@/components/landing/LocationSelectorSection")
+);
 
 export const metadata: Metadata = {
-   title: "Extrahand | Get Expert Professional Local & Home Services Near You",
+   title: "ExtraHand – Book Home Services & Daily Essentials Online",
    description:
-      "Connect with trusted local professionals for plumbing, electrical, cleaning, painting, and repairs. Compare quotes or book services instantly.",
+      "Book home cleaning, plumbing, electrical, AC repair and other services online with ExtraHand. Get transparent fixed prices, hourly help and daily essentials.",
    verification: {
       google: "tHgCYG0CEAgFmlXSEujUdvF3jSdZK8zDMUpuARfrF9Q",
    },
@@ -49,7 +53,7 @@ export default function LandingPage() {
                   url: "https://extrahand.in/",
                   logo: "https://extrahand.in/logo.png",
                   description:
-                     "Connect with trusted local professionals for plumbing, electrical, cleaning, painting, and repairs. Compare quotes or book services instantly.",
+                     "Book home cleaning, plumbing, electrical, AC repair and other services online with ExtraHand. Get transparent fixed prices, hourly help and daily essentials.",
                   contactPoint: {
                      "@type": "ContactPoint",
                      telephone: "+91-6281575094",
@@ -135,6 +139,7 @@ export default function LandingPage() {
                   <PartnerSection />
                </div>
             </div>
+               <ServicesHourlySection />
             <div
                aria-label="Why ExtraHand is different"
                className="scroll-mt-28"
@@ -144,6 +149,7 @@ export default function LandingPage() {
             >
                <WhyDifferentSection />
             </div>
+            <LocationSelectorSection />
             <TestimonialsSection />
             <div
                aria-label="Frequently asked questions"
