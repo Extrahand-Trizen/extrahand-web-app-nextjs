@@ -8,7 +8,7 @@ export interface IssueReportDocument {
    issueLabel: string;
    pageContext: string;
    message: string;
-   status: "open" | "closed";
+   status: "new" | "read" | "replied" | "closed";
    userId?: string;
    userUid?: string;
    metadata?: Record<string, unknown>;
@@ -42,8 +42,8 @@ const IssueReportSchema = new Schema<IssueReportDocument>(
       },
       status: {
          type: String,
-         enum: ["open", "closed"],
-         default: "open",
+         enum: ["new", "read", "replied", "closed"],
+         default: "new",
       },
       userId: {
          type: String,

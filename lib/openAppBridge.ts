@@ -1,7 +1,10 @@
 export const APP_SCHEME = "extrahand";
 export const ANDROID_PACKAGE = "com.extrahand";
+export const HELPER_APP_ANDROID_PACKAGE = "com.extrahand.helper";
 export const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.extrahand";
+export const HELPER_APP_PLAY_STORE_URL =
+  `https://play.google.com/store/apps/details?id=${HELPER_APP_ANDROID_PACKAGE}`;
 export const APP_STORE_URL =
   "https://apps.apple.com/in/app/extrahands/id6768239211";
 export const WHATSAPP_HOME_SERVICES_BRIDGE_BASE =

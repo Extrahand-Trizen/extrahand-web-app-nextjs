@@ -66,7 +66,10 @@ export async function POST(request: NextRequest) {
          metadata: {
             ...(body.metadata || {}),
             userAgent: request.headers.get("user-agent") || "unknown",
-            source: "web-app-nextjs",
+            source:
+               typeof body.metadata?.source === "string"
+                  ? body.metadata.source
+                  : "web-app-nextjs",
          },
       });
 
