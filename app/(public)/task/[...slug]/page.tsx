@@ -128,7 +128,7 @@ export async function generateMetadata({ params }: TaskPageProps) {
          category.metaTitle || category.heroTitle || `${category.name} Jobs`,
       description: category.metaDescription || category.heroDescription,
       alternates: {
-         canonical: `https://extrahand.in/task/${fullSlug}`,
+         canonical: `${process.env.NEXT_PUBLIC_APP_URL}/task/${fullSlug}`,
       },
    };
 }

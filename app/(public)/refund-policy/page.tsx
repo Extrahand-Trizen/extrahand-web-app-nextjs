@@ -662,8 +662,8 @@ export default function RefundPolicyPage() {
               </p>
               <p>
                 <span className="text-gray-500">Website:</span>{" "}
-                <a href="https://extrahand.in" className="text-blue-600 hover:underline">
-                  https://extrahand.in
+                <a href={process.env.NEXT_PUBLIC_APP_URL!} className="text-blue-600 hover:underline">
+                  {process.env.NEXT_PUBLIC_APP_URL}
                 </a>
               </p>
               <p>

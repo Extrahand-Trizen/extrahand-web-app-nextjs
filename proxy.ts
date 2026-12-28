@@ -109,8 +109,8 @@ export function proxy(request: NextRequest) {
       const userAgent = request.headers.get("user-agent") || "";
       const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
       const storeUrl = isIOS
-         ? "https://apps.apple.com/in/app/extrahands/id6768239211"
-         : "https://play.google.com/store/apps/details?id=com.extrahand";
+         ? process.env.NEXT_PUBLIC_APP_STORE_URL!
+         : process.env.NEXT_PUBLIC_PLAY_STORE_URL!;
       return NextResponse.redirect(storeUrl, { status: 307 });
    }
 

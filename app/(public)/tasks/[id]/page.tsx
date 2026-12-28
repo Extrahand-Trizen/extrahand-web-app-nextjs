@@ -34,8 +34,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
    const canonicalHandle =
       task?._id && task?.title ? buildPublicTaskHandle(task.title, task._id) : null;
    const canonicalUrl = canonicalHandle
-      ? `https://extrahand.in/tasks/${canonicalHandle}`
-      : `https://extrahand.in/tasks/${effectiveId}`;
+      ? `${process.env.NEXT_PUBLIC_APP_URL}/tasks/${canonicalHandle}`
+      : `${process.env.NEXT_PUBLIC_APP_URL}/tasks/${effectiveId}`;
    const ogImagePath = canonicalHandle
       ? `/tasks/${canonicalHandle}/opengraph-image`
       : `/tasks/${effectiveId}/opengraph-image`;

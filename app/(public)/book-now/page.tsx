@@ -25,13 +25,13 @@ export const metadata: Metadata = {
   description:
     "Explore trusted home services on ExtraHand, compare available service types, and continue your booking in the app.",
   alternates: {
-    canonical: "https://extrahand.in/book-now",
+    canonical: `${process.env.NEXT_PUBLIC_APP_URL}/book-now`,
   },
   openGraph: {
     title: "Book Home Services | ExtraHand",
     description:
       "Find the right home service and complete your booking with ExtraHand.",
-    url: "https://extrahand.in/book-now",
+    url: `${process.env.NEXT_PUBLIC_APP_URL}/book-now`,
     type: "website",
   },
 };

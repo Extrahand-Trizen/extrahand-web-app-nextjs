@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
 export default function ContactPage() {
-  redirect("https://extrhand-support-frontend.apps.extrahand.in");
+  redirect(process.env.NEXT_PUBLIC_SUPPORT_URL!);
 }
 

@@ -2,12 +2,7 @@ import { cache } from "react";
 import { isCityPageContent } from "@/lib/data/city-page-content";
 import type { CityPageContent } from "@/lib/data/city-page-content";
 
-const PRODUCTION_BACKEND_URL =
-   "https://extrahand-content-admin-backend.backend.extrahand.in";
-const CONTENT_ADMIN_URL =
-   process.env.CONTENT_ADMIN_URL ||
-   process.env.NEXT_PUBLIC_CONTENT_ADMIN_URL ||
-   PRODUCTION_BACKEND_URL;
+import { CONTENT_ADMIN_URL } from "@/lib/config/contentAdmin";
 
 export interface PublishedCityPage {
    citySlug: string;

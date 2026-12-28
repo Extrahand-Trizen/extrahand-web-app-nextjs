@@ -32,14 +32,11 @@ const ROOT = path.resolve(__dirname, '..');
 
 dotenv.config({ path: path.join(__dirname, '.env.minio-builds') });
 dotenv.config({ path: path.join(ROOT, '.env.minio-builds') });
+dotenv.config({ path: path.join(ROOT, '.env') });
 
 // Support both local script env names and GitHub Actions secret names
-const BUCKET_NAME = String(
-  process.env.MINIO_BUCKET || process.env.MINIO_BUCKET_NAME || 'frontend-builds',
-).trim();
-const APP_FOLDER = String(
-  process.env.APP_FOLDER || 'ExtraHand-main-web-frontend',
-).trim();
+const BUCKET_NAME = requireEnv('MINIO_BUCKET', 'MINIO_BUCKET_NAME');
+const APP_FOLDER = requireEnv('APP_FOLDER');
 const STATIC_EXPORT_DIR = path.join(ROOT, 'out');
 
 function requireEnv(...names) {

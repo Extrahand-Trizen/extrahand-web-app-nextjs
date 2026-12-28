@@ -128,7 +128,7 @@ export async function generateMetadata({ params }: ServicePageProps) {
             title: `${manualServices[0].categoryName} | ExtraHand Services`,
             description: `Find ${manualServices[0].categoryName.toLowerCase()} on ExtraHand with full service details and booking support.`,
             alternates: {
-               canonical: `https://extrahand.in/services/${slug}`,
+               canonical: `${process.env.NEXT_PUBLIC_APP_URL}/services/${slug}`,
             },
          };
       }
@@ -145,7 +145,7 @@ export async function generateMetadata({ params }: ServicePageProps) {
          `${category.name} Services`,
       description: category.metaDescription || category.heroDescription,
       alternates: {
-         canonical: `https://extrahand.in/services/${slug}`,
+         canonical: `${process.env.NEXT_PUBLIC_APP_URL}/services/${slug}`,
       },
    };
 }

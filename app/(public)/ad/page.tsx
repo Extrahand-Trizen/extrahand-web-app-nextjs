@@ -42,8 +42,7 @@ const featuredCategories = [
 ] as const;
 
 const CONTENT_ADMIN_URL =
-   process.env.NEXT_PUBLIC_CONTENT_ADMIN_URL ||
-   "https://extrahand-content-admin-backend.backend.extrahand.in";
+   process.env.NEXT_PUBLIC_CONTENT_ADMIN_URL!;
 
 export const revalidate = 3600;
 

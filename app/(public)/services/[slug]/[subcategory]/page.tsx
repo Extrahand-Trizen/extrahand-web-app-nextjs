@@ -136,7 +136,7 @@ export async function generateMetadata({
             title: `${manualService.subcategoryName} | ExtraHand Services`,
             description: manualService.shortDescription,
             alternates: {
-               canonical: `https://extrahand.in/services/${slug}/${subcategorySlug}`,
+               canonical: `${process.env.NEXT_PUBLIC_APP_URL}/services/${slug}/${subcategorySlug}`,
             },
          };
       }
@@ -153,7 +153,7 @@ export async function generateMetadata({
          `${subcategory.name} Services`,
       description: subcategory.metaDescription || subcategory.heroDescription,
       alternates: {
-         canonical: `https://extrahand.in/services/${slug}/${subcategorySlug}`,
+         canonical: `${process.env.NEXT_PUBLIC_APP_URL}/services/${slug}/${subcategorySlug}`,
       },
    };
 }

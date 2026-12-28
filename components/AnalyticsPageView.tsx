@@ -62,7 +62,7 @@ export function AnalyticsPageView() {
       if (typeof window !== "undefined" && typeof (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag === "function") {
          const query = searchParams.toString();
          const pagePath = query ? `${pathname}?${query}` : pathname;
-         (window as unknown as { gtag: (...args: unknown[]) => void }).gtag("config", "G-C9E6GBS27L", {
+         (window as unknown as { gtag: (...args: unknown[]) => void }).gtag("config", process.env.NEXT_PUBLIC_GA_ID, {
             page_path: pagePath,
             page_location: window.location.href,
          });

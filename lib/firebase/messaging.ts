@@ -166,8 +166,8 @@ export const registerFCMToken = async (token: string, userId: string): Promise<b
       console.log('✅ VAPID_KEY from .env (NEXT_PUBLIC_VAPID_KEY):', process.env.NEXT_PUBLIC_VAPID_KEY || 'NOT SET');
     }
     
-    const notificationServiceUrl = process.env.NEXT_PUBLIC_NOTIFICATION_SERVICE_URL || 
-      'https://extrahand-notification-service.apps.extrahand.in';
+    const notificationServiceUrl = process.env.NEXT_PUBLIC_NOTIFICATION_SERVICE_URL;
+    if (!notificationServiceUrl) throw new Error("Missing NEXT_PUBLIC_NOTIFICATION_SERVICE_URL");
     
     if (isDevClient()) {
       console.log('🔔 Notification Service URL:', notificationServiceUrl);

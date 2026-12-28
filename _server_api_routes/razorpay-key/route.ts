@@ -36,8 +36,7 @@ export async function GET() {
     // Prefer server-only base URL when available, fallback to public URL.
     const rawBaseUrl =
       process.env.API_BASE_URL ||
-      process.env.NEXT_PUBLIC_API_BASE_URL ||
-      'https://extrahandbackend.llp.trizenventures.com';
+      process.env.NEXT_PUBLIC_API_BASE_URL!;
 
     const candidateUrls = buildCandidateUrls(rawBaseUrl);
     const fallbackKeyId = getEnvFallbackKeyId();

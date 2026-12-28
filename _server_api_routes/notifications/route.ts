@@ -9,12 +9,11 @@ import { NextRequest, NextResponse } from 'next/server';
 // Normalize to avoid double slashes when env has trailing /.
 const RAW_API_GATEWAY_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
-  process.env.API_GATEWAY_URL ||
-  'http://localhost:5000';
+  process.env.API_GATEWAY_URL!;
 const API_GATEWAY_URL = RAW_API_GATEWAY_URL.replace(/\/+$/, '');
 
 const ACCESS_COOKIE_NAME =
-  process.env.ACCESS_TOKEN_COOKIE_NAME || 'accessToken';
+  process.env.ACCESS_TOKEN_COOKIE_NAME!;
 
 function getAccessTokenFromRequest(request: NextRequest): string | null {
   const cookieHeader = request.headers.get('cookie') ?? '';

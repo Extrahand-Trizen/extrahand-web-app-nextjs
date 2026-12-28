@@ -1,16 +1,17 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import nextEnv from "@next/env";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourcePath = path.join(projectRoot, "sitemap.xml");
 const outputPath = path.join(projectRoot, "public", "sitemap-generated.xml");
-const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://extrahand.in").replace(/\/+$/, "");
-const backendUrl = (
-  process.env.CONTENT_ADMIN_URL ||
-  process.env.NEXT_PUBLIC_CONTENT_ADMIN_URL ||
-  "https://extrahand-content-admin-backend.backend.extrahand.in"
-).replace(/\/+$/, "");
+nextEnv.loadEnvConfig(projectRoot);
+const baseUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/+$/, "");
+const backendUrl = (process.env.CONTENT_ADMIN_URL || process.env.NEXT_PUBLIC_CONTENT_ADMIN_URL)?.replace(/\/+$/, "");
+if (!baseUrl || !backendUrl) {
+  throw new Error("Set NEXT_PUBLIC_APP_URL and CONTENT_ADMIN_URL or NEXT_PUBLIC_CONTENT_ADMIN_URL");
+}
 
 function escapeXml(value) {
   return String(value)

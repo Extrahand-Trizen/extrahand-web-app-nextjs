@@ -117,7 +117,7 @@ export async function generateMetadata({ params }: JobSubcategoryPageProps) {
          `${subcategory.name} Jobs`,
       description: subcategory.metaDescription || subcategory.heroDescription,
       alternates: {
-         canonical: `https://extrahand.in/jobs/${slug}/${subcategorySlug}`,
+         canonical: `${process.env.NEXT_PUBLIC_APP_URL}/jobs/${slug}/${subcategorySlug}`,
       },
    };
 }

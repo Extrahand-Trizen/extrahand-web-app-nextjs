@@ -31,7 +31,7 @@ const footerColumns = [
       { label: 'Privacy Policy', href: '/privacy-policy' },
       { label: 'Refund Policy', href: '/refund-policy' },
       { label: 'Helper Agreement', href: '/tasker-agreement' },
-      { label: 'Contact Us', href: 'https://support.extrahand.in/contact' },
+      { label: 'Contact Us', href: `${process.env.NEXT_PUBLIC_SUPPORT_URL}/contact` },
     ],
   },
   {
@@ -40,7 +40,7 @@ const footerColumns = [
       { label: 'Get Help', href: '/tasks/new' },
       { label: 'Start Earning', href: '/discover' },
       { label: 'Login', href: '/login' },
-      { label: 'Support Centre', href: 'https://support.extrahand.in' },
+      { label: 'Support Centre', href: process.env.NEXT_PUBLIC_SUPPORT_URL! },
       { label: 'Become a Helper', href: '/earn-money#how-to-become-partner' },
     ],
   },
@@ -205,7 +205,7 @@ export const Footer: React.FC = () => {
               </div>
             </Link>
             <Link
-              href="https://play.google.com/store/apps/details?id=com.extrahand&hl=en-US&ah=-LiX_ydghfYysaDwKhZu7amlJZ4"
+              href={process.env.NEXT_PUBLIC_PLAY_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Get it on Google Play"

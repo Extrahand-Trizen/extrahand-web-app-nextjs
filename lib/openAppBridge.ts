@@ -1,14 +1,14 @@
-export const APP_SCHEME = "extrahand";
-export const ANDROID_PACKAGE = "com.extrahand";
-export const HELPER_APP_ANDROID_PACKAGE = "com.extrahand.helper";
+export const APP_SCHEME = process.env.NEXT_PUBLIC_APP_SCHEME!;
+export const ANDROID_PACKAGE = process.env.NEXT_PUBLIC_ANDROID_PACKAGE!;
+export const HELPER_APP_ANDROID_PACKAGE = process.env.NEXT_PUBLIC_HELPER_APP_ANDROID_PACKAGE!;
 export const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.extrahand";
+  process.env.NEXT_PUBLIC_PLAY_STORE_URL!;
 export const HELPER_APP_PLAY_STORE_URL =
   `https://play.google.com/store/apps/details?id=${HELPER_APP_ANDROID_PACKAGE}`;
 export const APP_STORE_URL =
-  "https://apps.apple.com/in/app/extrahands/id6768239211";
+  process.env.NEXT_PUBLIC_APP_STORE_URL!;
 export const WHATSAPP_HOME_SERVICES_BRIDGE_BASE =
-  "https://extrahand.in/open/home-services";
+  `${process.env.NEXT_PUBLIC_APP_URL}/open/home-services`;
 
 const MONGO_ID_RE = /^[a-f0-9]{24}$/i;
 
@@ -43,7 +43,7 @@ export function openAppOrStore(path = ""): void {
 }
 
 /** Public HTTPS bridge used in WhatsApp template buttons. */
-export const WHATSAPP_TASK_OPEN_BRIDGE_BASE = "https://extrahand.in/open/tasks";
+export const WHATSAPP_TASK_OPEN_BRIDGE_BASE = `${process.env.NEXT_PUBLIC_APP_URL}/open/tasks`;
 
 export function isValidTaskId(taskId: string): boolean {
   return MONGO_ID_RE.test(String(taskId || "").trim());

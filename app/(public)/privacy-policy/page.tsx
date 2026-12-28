@@ -379,7 +379,7 @@ export default function PrivacyPolicy() {
                 support@extrahand.in
               </a>
             </p>
-            <p>Website: https://extrahand.in</p>
+            <p>Website: {process.env.NEXT_PUBLIC_APP_URL}</p>
           </div>
 
           <p className="mt-6 leading-7 text-secondary-600">

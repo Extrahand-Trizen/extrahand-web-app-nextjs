@@ -37,7 +37,7 @@ export async function generateMetadata({
       };
    }
 
-   const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://extrahand.in";
+   const BASE_URL = process.env.NEXT_PUBLIC_APP_URL!;
    const canonicalUrl = `${BASE_URL}/locations/hyderabad/${area}/`;
 
    return {

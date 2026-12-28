@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function OpenAppAadhaarVerificationPage() {
   return (
     <OpenAppBridgePage
-      appDeepLink="extrahand://verify/aadhaar"
+      appDeepLink={`${process.env.NEXT_PUBLIC_APP_SCHEME}://verify/aadhaar`}
       fallbackUrl="/profile/verify/aadhaar"
       androidFallbackUrl="/profile/verify/aadhaar"
       autoRedirectToFallback={false}

@@ -26,7 +26,7 @@ Effective Date: April 23, 2026  |  Last Updated: April 23, 2026
 
 These Terms and Conditions ("Terms") constitute a legally binding agreement between Naipunya AI Labs Private Limited ("ExtraHand", "Company", "we", "us", or "our"), a company incorporated under the Companies Act, 2013, with its registered office at 1-98/G/38, Plot 37 & 38, Serenity Square, Jain Rock Garden, Madhapur, Hyderabad, Telangana – 500081, and you, the individual or entity accessing or using the ExtraHand platform ("you", "your", or "User").
 
-By accessing or using the ExtraHand website (https://extrahand.in), mobile application, or any associated services (collectively, the "Platform"), you acknowledge that you have read, understood, and agree to be bound by these Terms. If you do not agree to these Terms, you must immediately discontinue use of the Platform.
+By accessing or using the ExtraHand website (${process.env.NEXT_PUBLIC_APP_URL}), mobile application, or any associated services (collectively, the "Platform"), you acknowledge that you have read, understood, and agree to be bound by these Terms. If you do not agree to these Terms, you must immediately discontinue use of the Platform.
 
 ExtraHand is a technology-driven marketplace platform operated by Naipunya AI Labs Private Limited. The Platform enables Customers to connect with independent Helpers who offer a variety of on-demand services and task-based assistance.
 
@@ -168,7 +168,7 @@ The Platform may collect and use location-based information via GPS or other tec
 
 6.7 Data Consent and Privacy
 
-By using the Platform, you consent to the collection and use of your personal data as described in our Privacy Policy at https://extrahand.in/privacy-policy, which is incorporated into these Terms by reference. In particular, you consent to:
+By using the Platform, you consent to the collection and use of your personal data as described in our Privacy Policy at ${process.env.NEXT_PUBLIC_APP_URL}/privacy-policy, which is incorporated into these Terms by reference. In particular, you consent to:
 
 Collection and processing of your name, contact details, address, and location data;
 
@@ -264,7 +264,7 @@ ExtraHand does not mandate tips or gratuity. Any additional payment to a Helper 
 
 8. Cancellations & Refunds
 
-Cancellations and refunds are governed by the detailed principles set out in this Section and ExtraHand’s Refund and Cancellation Policy available at https://extrahand.in/refund-policy, which forms an integral part of these Terms.
+Cancellations and refunds are governed by the detailed principles set out in this Section and ExtraHand’s Refund and Cancellation Policy available at ${process.env.NEXT_PUBLIC_APP_URL}/refund-policy, which forms an integral part of these Terms.
 
 8.1 Cancellation by Customer (Poster)
 
@@ -636,7 +636,7 @@ These Terms are drafted in English and, in the event of any inconsistency betwee
 
 © 2026 Naipunya AI Labs Private Limited. All rights reserved.
 
-ExtraHand  •  support@extrahand.in  •  https://extrahand.in`;
+ExtraHand  •  support@extrahand.in  •  ${process.env.NEXT_PUBLIC_APP_URL}`;
 
 
 

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
       "Book home cleaning, plumbing, electrical, AC repair and other services online with ExtraHand. Get transparent fixed prices, hourly help and daily essentials.",
    keywords: "task marketplace, hire helper, get help, services, freelance, home services, India",
    authors: [{ name: "ExtraHand" }],
-   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://extrahand.in"),
+   metadataBase: new URL((process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL!)),
    icons: {
       icon: [
          { url: "/icon.svg?v=3", type: "image/svg+xml" },
@@ -88,8 +88,9 @@ export default function RootLayout({
             suppressHydrationWarning
             style={{ margin: 0, padding: 0, overflowX: 'hidden', ['--font-inter' as string]: "'Inter', sans-serif" }}
          >
+            {process.env.NEXT_PUBLIC_GA_ID && <>
             <Script
-               src="https://www.googletagmanager.com/gtag/js?id=G-C9E6GBS27L"
+               src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
                strategy="lazyOnload"
             />
             <Script id="google-analytics" strategy="afterInteractive">
@@ -97,11 +98,12 @@ export default function RootLayout({
                   window.dataLayer = window.dataLayer || [];
                   function gtag(){dataLayer.push(arguments);}
                   gtag('js', new Date());
-                  gtag('config', 'G-C9E6GBS27L', {
+                  gtag('config', ${JSON.stringify(process.env.NEXT_PUBLIC_GA_ID)}, {
                      page_path: window.location.pathname,
                   });
                `}
             </Script>
+            </>}
             <ErrorBoundary>
                <QueryProvider>
                   <AuthProvider>

@@ -17,7 +17,7 @@ import { getAllPublishedSeoPages } from "@/lib/api/endpoints/seoPages";
 
 export const revalidate = 300;
 
-const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://extrahand.in";
+const baseUrl = process.env.NEXT_PUBLIC_APP_URL!;
 const comingSoonCitySlugs = new Set([
    "delhi",
    "mumbai",

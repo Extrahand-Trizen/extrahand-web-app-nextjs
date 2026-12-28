@@ -4,12 +4,7 @@ import { cache } from 'react';
  * Blogs API - Fetches published blog posts from content-admin backend
  */
 
-const PRODUCTION_BACKEND_URL = 'https://extrahand-content-admin-backend.backend.extrahand.in';
-
-const CONTENT_ADMIN_URL =
-  typeof window === 'undefined'
-    ? (process.env.CONTENT_ADMIN_URL || process.env.NEXT_PUBLIC_CONTENT_ADMIN_URL || PRODUCTION_BACKEND_URL)
-    : PRODUCTION_BACKEND_URL;
+import { CONTENT_ADMIN_URL } from "@/lib/config/contentAdmin";
 
 export interface BlogFaq {
   question: string;

@@ -70,7 +70,7 @@ export const CategoryNotFound: React.FC<CategoryNotFoundProps> = ({
                <p className="text-xs text-secondary-500">
                   Need help?{" "}
                   <a
-                     href="https://support.extrahand.in/contact"
+                     href={`${process.env.NEXT_PUBLIC_SUPPORT_URL}/contact`}
                      target="_blank"
                      rel="noopener noreferrer"
                      className="text-primary-600 hover:underline font-medium"

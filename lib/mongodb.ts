@@ -27,8 +27,7 @@ async function connectDB(): Promise<typeof mongoose> {
       process.env.DATABASE_URL;
    const fallbackMongoUri =
       process.env.MONGODB_URI_FALLBACK ||
-      process.env.MONGO_URI_FALLBACK ||
-      "mongodb+srv://user:user@cluster0.tfvlujk.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
+      process.env.MONGO_URI_FALLBACK;
 
    // Validate MONGODB_URI at runtime, not at module load time
    // This allows Next.js build to succeed without database credentials

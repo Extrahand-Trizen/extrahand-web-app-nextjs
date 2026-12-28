@@ -7,19 +7,8 @@
 importScripts('https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js');
 
-// Firebase configuration
-// Note: These values are safe to expose as they are client-side identifiers
-const firebaseConfig = {
-  apiKey: "AIzaSyAFo3Su1b9CoW3BS-D-Cvoi9fuNrdHw0Yw",
-  authDomain: "extrahand-app.firebaseapp.com",
-  projectId: "extrahand-app",
-  storageBucket: "extrahand-app.appspot.com",
-  messagingSenderId: "961487777082",
-  appId: "1:961487777082:web:dd95fe5a7658b0e3b1f403"
-};
-
-// Initialize Firebase in service worker
-firebase.initializeApp(firebaseConfig);
+importScripts('/api/firebase-config');
+firebase.initializeApp(self.firebaseConfig);
 
 // Retrieve an instance of Firebase Messaging
 const messaging = firebase.messaging();

@@ -1,12 +1,11 @@
 import type { CategoriesListItem } from "@/lib/api/endpoints/categories";
-import { APP_STORE_URL } from "@/lib/openAppBridge";
+
 
 export const partnerPlayStoreUrl =
-   process.env.NEXT_PUBLIC_PARTNER_PLAY_STORE_URL ||
-   "https://play.google.com/store/search?q=ExtraHand%20Partner&c=apps";
+   process.env.NEXT_PUBLIC_PARTNER_PLAY_STORE_URL!;
 
 export const partnerAppStoreUrl =
-   process.env.NEXT_PUBLIC_PARTNER_APP_STORE_URL || APP_STORE_URL;
+   process.env.NEXT_PUBLIC_PARTNER_APP_STORE_URL || process.env.NEXT_PUBLIC_APP_STORE_URL!;
 
 export const partnerCategories: Pick<CategoriesListItem, "name" | "slug">[] = [
    { name: "Home Cleaning", slug: "cleaning-services" },

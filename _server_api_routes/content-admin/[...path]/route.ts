@@ -1,17 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const DEFAULT_CONTENT_ADMIN_URL =
-   "https://extrahand-content-admin-backend.apps.extrahand.in";
-
 function getContentAdminBaseUrl(): string {
    const configured =
       process.env.CONTENT_ADMIN_URL ||
-      process.env.NEXT_PUBLIC_CONTENT_ADMIN_URL ||
-      DEFAULT_CONTENT_ADMIN_URL;
+      process.env.NEXT_PUBLIC_CONTENT_ADMIN_URL;
 
    // Never let the proxy target another local/proxy path, otherwise it can recurse.
-   if (!/^https?:\/\//i.test(configured)) {
-      return DEFAULT_CONTENT_ADMIN_URL;
+   if (!configured || !/^https?:\/\//i.test(configured)) {
+      throw new Error("Configure an absolute CONTENT_ADMIN_URL");
    }
 
    return configured.replace(/\/+$/, "");

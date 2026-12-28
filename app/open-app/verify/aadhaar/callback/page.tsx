@@ -9,7 +9,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 
-const APP_DEEP_LINK = "extrahand://verify/aadhaar/callback";
+const APP_DEEP_LINK = `${process.env.NEXT_PUBLIC_APP_SCHEME}://verify/aadhaar/callback`;
 
 export default function OpenAppAadhaarCallbackPage() {
   const [attempted, setAttempted] = useState(false);

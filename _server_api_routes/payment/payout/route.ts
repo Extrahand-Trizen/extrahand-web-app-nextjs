@@ -22,12 +22,12 @@ export async function GET(
     }
 
     // Call payment service
-    const paymentServiceUrl = process.env.PAYMENT_SERVICE_URL || "http://localhost:4003";
+    const paymentServiceUrl = process.env.PAYMENT_SERVICE_URL!;
     const response = await fetch(`${paymentServiceUrl}/api/v1/payouts/status/${payoutId}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
-        "X-Service-Auth": process.env.SERVICE_AUTH_TOKEN || "",
+        "X-Service-Auth": process.env.SERVICE_AUTH_TOKEN!,
         "X-Service-Name": "api-gateway",
       },
     });

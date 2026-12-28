@@ -30,10 +30,7 @@ import {
 
 // ─── Token ───────────────────────────────────────────────────────────────────
 
-// Shared with the Helper Mobile App project token so funnel data joins across
-// platforms. Override via NEXT_PUBLIC_MIXPANEL_TOKEN in .env.
-const MIXPANEL_TOKEN =
-  process.env.NEXT_PUBLIC_MIXPANEL_TOKEN || 'a4fbb9d01d29edad734ab23d1159437f';
+const MIXPANEL_TOKEN = process.env.NEXT_PUBLIC_MIXPANEL_TOKEN;
 
 // ─── Singleton ───────────────────────────────────────────────────────────────
 
@@ -59,7 +56,7 @@ export function getCurrentRole(): 'tasker' | 'poster' | 'partner' | 'guest' {
  * no-ops. Only ever runs on the client.
  */
 export function initMixpanel(): void {
-  if (initialized) return;
+  if (initialized || !MIXPANEL_TOKEN) return;
   if (typeof window === 'undefined') return;
 
   try {

@@ -41,7 +41,7 @@ interface ServicePageEnhancement {
    };
 }
 
-const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://extrahand.in";
+const baseUrl = process.env.NEXT_PUBLIC_APP_URL!;
 
 /**
  * Build the full absolute canonical URL for a [serviceCitySlug] page.

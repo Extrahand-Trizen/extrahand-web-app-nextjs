@@ -7,13 +7,13 @@ export const metadata: Metadata = {
   description:
     'Read the latest guides, cost breakdowns, and expert tips on home repair, cleaning, shifting, and on-demand local services.',
   alternates: {
-    canonical: 'https://extrahand.in/blogs',
+    canonical: `${process.env.NEXT_PUBLIC_APP_URL}/blogs`,
   },
   openGraph: {
     title: 'ExtraHand Blog | Guides, Tips, and Local Services Insights',
     description:
       'Read the latest guides, cost breakdowns, and expert tips on home repair, cleaning, shifting, and on-demand local services.',
-    url: 'https://extrahand.in/blogs',
+    url: `${process.env.NEXT_PUBLIC_APP_URL}/blogs`,
     type: 'website',
   },
 };

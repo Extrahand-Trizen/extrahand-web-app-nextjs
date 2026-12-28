@@ -3,6 +3,25 @@ import path from "path";
 
 const isProd = process.env.NODE_ENV === "production";
 
+// Next.js embeds public configuration in the browser bundle at build time.
+const requiredSettings = [
+  "NEXT_PUBLIC_APP_STORE_URL",
+  "NEXT_PUBLIC_PLAY_STORE_URL",
+  "NEXT_PUBLIC_HELPER_APP_ANDROID_PACKAGE",
+  "NEXT_PUBLIC_APP_SCHEME",
+  "NEXT_PUBLIC_ANDROID_PACKAGE",
+  "NEXT_PUBLIC_API_BASE_URL",
+  "NEXT_PUBLIC_APP_URL",
+  "NEXT_PUBLIC_CONTENT_ADMIN_URL",
+  "NEXT_PUBLIC_SUPPORT_URL",
+  "NEXT_PUBLIC_TASKER_ONBOARDING_URL",
+  "NEXT_PUBLIC_PARTNER_PLAY_STORE_URL",
+];
+const missing = requiredSettings.filter((key) => !process.env[key]?.trim());
+if (missing.length) {
+  throw new Error("Missing required environment variables: " + missing.join(", "));
+}
+
 const nextConfig: NextConfig = {
   compress: true,
   experimental: {

@@ -3,24 +3,8 @@
  * Centralized configuration with environment variable support
  */
 
-// API URL - Production backend URL
-const PRODUCTION_API_URL = 'https://extrahandbackend.llp.trizenventures.com';
-const LOCAL_API_URL = 'http://localhost:4000';
-
-// API URL - Smart fallback for development vs production
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || PRODUCTION_API_URL;
-
-// Always use production backend URL by default
-// Use localhost only if explicitly set via environment variable
-export const getApiBaseUrl = (): string => {
-  // If environment variable is set, use it (allows override for local development)
-  if (process.env.NEXT_PUBLIC_API_BASE_URL) {
-    return process.env.NEXT_PUBLIC_API_BASE_URL;
-  }
-  
-  // Always default to production backend
-  return PRODUCTION_API_URL;
-};
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;
+export const getApiBaseUrl = (): string => API_BASE_URL;
 
 // Simple helper to detect client-side development environment
 export const isDevClient = (): boolean => {
@@ -50,13 +34,13 @@ export const CORS_CONFIG = {
 
 // Firebase configuration (same for both environments)
 export const FIREBASE_CONFIG = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "",
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || "",
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "",
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "",
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "961487777082",
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "",
-  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || ""
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY!,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN!,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID!,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET!,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID!,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID!,
+  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID!
 };
 
 // Feature flags

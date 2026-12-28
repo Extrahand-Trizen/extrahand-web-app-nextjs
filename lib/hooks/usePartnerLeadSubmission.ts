@@ -3,8 +3,7 @@
 import { useState, type FormEvent } from "react";
 
 const TASKER_ONBOARDING_URL =
-   process.env.NEXT_PUBLIC_TASKER_ONBOARDING_URL ||
-   "https://extrahand-tasker-onboarding-backend.backend.extrahand.in";
+   process.env.NEXT_PUBLIC_TASKER_ONBOARDING_URL!;
 
 export function usePartnerLeadSubmission() {
    const [isSubmitting, setIsSubmitting] = useState(false);

@@ -50,8 +50,8 @@ export default function LandingPage() {
                   "@context": "https://schema.org",
                   "@type": "Organization",
                   name: "Extrahand",
-                  url: "https://extrahand.in/",
-                  logo: "https://extrahand.in/logo.png",
+                  url: `${process.env.NEXT_PUBLIC_APP_URL}/`,
+                  logo: `${process.env.NEXT_PUBLIC_APP_URL}/logo.png`,
                   description:
                      "Book home cleaning, plumbing, electrical, AC repair and other services online with ExtraHand. Get transparent fixed prices, hourly help and daily essentials.",
                   contactPoint: {

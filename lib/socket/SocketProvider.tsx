@@ -64,12 +64,8 @@ export function SocketProvider({ children }: SocketProviderProps) {
 
     // Chat service socket
     const chatServiceUrl = process.env.NEXT_PUBLIC_CHAT_SERVICE_URL;
-    const shouldConnectSockets =
-      typeof window !== "undefined" && window.location.hostname === "localhost"
-        ? true
-        : Boolean(chatServiceUrl || process.env.NEXT_PUBLIC_TASK_SERVICE_URL);
-
-    if (!shouldConnectSockets) {
+    const taskServiceUrl = process.env.NEXT_PUBLIC_TASK_SERVICE_URL;
+    if (!chatServiceUrl || !taskServiceUrl) {
       logger.warn(
         "⚠️ Socket URLs not configured. Skipping socket connections in production."
       );
@@ -77,7 +73,7 @@ export function SocketProvider({ children }: SocketProviderProps) {
       return;
     }
 
-    const chatSock = io(chatServiceUrl || "http://localhost:4003", {
+    const chatSock = io(chatServiceUrl, {
       auth: {
         profileId,
       },
@@ -88,8 +84,6 @@ export function SocketProvider({ children }: SocketProviderProps) {
     });
 
     // Task service socket
-    const taskServiceUrl =
-      process.env.NEXT_PUBLIC_TASK_SERVICE_URL || "http://localhost:4002";
     const taskSock = io(taskServiceUrl, {
       auth: {
         profileId,

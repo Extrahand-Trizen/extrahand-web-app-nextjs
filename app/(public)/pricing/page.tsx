@@ -286,7 +286,7 @@ export default function PricingPage() {
           <h2 className="text-2xl font-bold mb-2">Still have questions?</h2>
           <p className="mb-4">Our support team is here to help</p>
           <a
-            href="https://extrhand-support-frontend.apps.extrahand.in"
+            href={process.env.NEXT_PUBLIC_SUPPORT_URL!}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block bg-white text-primary-600 px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors"

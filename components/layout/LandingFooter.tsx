@@ -24,7 +24,7 @@ const footerLinks = {
       { label: "Services", href: "/services" },
       { label: "Jobs", href: "/jobs" },
       { label: "Blogs", href: "/blog" },
-      { label: "Browse Categories", href: "https://extrahand.in/discover" },
+      { label: "Browse Categories", href: `${process.env.NEXT_PUBLIC_APP_URL}/discover` },
       { label: "Trust & Safety", href: "/trust-safety" },
       { label: "Pricing", href: "/pricing" },
     ],
@@ -45,8 +45,8 @@ const footerLinks = {
       { label: "About Us", href: "/about-us" },
       { label: "Careers", href: "/careers" },
       { label: "Press", href: "/press" },
-      { label: "Contact Us", href: "https://support.extrahand.in/contact" },
-      { label: "Help Center", href: "https://support.extrahand.in" },
+      { label: "Contact Us", href: `${process.env.NEXT_PUBLIC_SUPPORT_URL}/contact` },
+      { label: "Help Center", href: process.env.NEXT_PUBLIC_SUPPORT_URL! },
       { label: "FAQs", href: "/faqs" },
       { label: "Privacy Policy", href: "/privacy-policy" },
       { label: "Terms and Conditions", href: "/terms-and-conditions" },
@@ -313,7 +313,7 @@ export const LandingFooter: React.FC = () => {
 
               {/* Google Play */}
               <Link
-                href="https://play.google.com/store/apps/details?id=com.extrahand&hl=en-US&ah=-LiX_ydghfYysaDwKhZu7amlJZ4"
+                href={process.env.NEXT_PUBLIC_PLAY_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 bg-white rounded-xl px-3 py-2 md:px-4 md:py-2.5 hover:bg-secondary-100 transition-colors"

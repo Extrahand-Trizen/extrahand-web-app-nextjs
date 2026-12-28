@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: BlogSlugPageProps): Promise<M
     };
   }
 
-  const canonicalUrl = blog.canonicalUrl || `https://extrahand.in/blogs/${blog.slug}`;
+  const canonicalUrl = blog.canonicalUrl || `${process.env.NEXT_PUBLIC_APP_URL}/blogs/${blog.slug}`;
 
   return {
     title: blog.metaTitle || blog.title,
@@ -131,12 +131,12 @@ export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
       name: 'ExtraHand',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://extrahand.in/assets/logo.png',
+        url: `${process.env.NEXT_PUBLIC_APP_URL}/assets/logo.png`,
       },
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': blog.canonicalUrl || `https://extrahand.in/blogs/${blog.slug}`,
+      '@id': blog.canonicalUrl || `${process.env.NEXT_PUBLIC_APP_URL}/blogs/${blog.slug}`,
     },
   };
 

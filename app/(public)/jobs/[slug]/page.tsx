@@ -114,7 +114,7 @@ export async function generateMetadata({ params }: JobPageProps) {
       alternates: {
          // Full absolute URL required: Next.js trailingSlash:true would append "/"
          // to a relative path, breaking the exact match with the Excel.
-         canonical: `https://extrahand.in/jobs/${slug}`,
+         canonical: `${process.env.NEXT_PUBLIC_APP_URL}/jobs/${slug}`,
       },
    };
 }

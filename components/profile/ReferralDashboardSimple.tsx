@@ -102,7 +102,7 @@ export default function ReferralDashboardSimple({ className = '' }: ReferralSimp
   }
 
   const referralCode = dashboard.referralCode;
-  const shareUrl = dashboard.referralLink || `${typeof window !== 'undefined' ? window.location.origin : 'https://extrahand.in'}/signup?ref=${referralCode}`;
+  const shareUrl = dashboard.referralLink || `${typeof window !== 'undefined' ? window.location.origin : process.env.NEXT_PUBLIC_APP_URL!}/signup?ref=${referralCode}`;
   const totalReferrals = dashboard.totalReferrals ?? 0;
   const successfulReferrals = dashboard.successfulReferrals ?? 0;
 

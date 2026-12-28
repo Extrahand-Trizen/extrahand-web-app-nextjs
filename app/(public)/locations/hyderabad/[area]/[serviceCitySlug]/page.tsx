@@ -17,13 +17,13 @@ interface HyderabadAreaServicePageProps {
 const hyderabadCity = getCityBySlug("hyderabad");
 const hyderabadAreas = hyderabadCity?.neighborhoods ?? [];
 
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://extrahand.in";
+const BASE_URL = process.env.NEXT_PUBLIC_APP_URL!;
 
 /**
  * Build the full absolute canonical URL for a /locations/hyderabad/[area]/[serviceCitySlug] page.
  *
  * City/area service pages use a trailing slash by default, e.g.:
- *   https://extrahand.in/locations/hyderabad/gachibowli/ac-repair-in-hyderabad/
+ *   ${process.env.NEXT_PUBLIC_APP_URL}/locations/hyderabad/gachibowli/ac-repair-in-hyderabad/
  * Three legacy canonical URLs are kept without a trailing slash.
  *
  * A full absolute URL is returned so Next.js (trailingSlash: false) does not

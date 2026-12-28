@@ -17,8 +17,9 @@ const ROOT = path.resolve(__dirname, '..');
 
 dotenv.config({ path: path.join(__dirname, '.env.minio-builds') });
 dotenv.config({ path: path.join(ROOT, '.env.minio-builds') });
+dotenv.config({ path: path.join(ROOT, '.env') });
 
-const BUCKET_NAME = String(process.env.MINIO_BUCKET_NAME || 'frontend-builds').trim();
+const BUCKET_NAME = process.env.MINIO_BUCKET?.trim() || requireEnv('MINIO_BUCKET_NAME');
 const BUILD_RE = /^build-(\d+)$/i;
 
 function requireEnv(name) {

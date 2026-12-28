@@ -4,16 +4,7 @@ import { cache } from 'react';
  * SEO Pages API - Fetches published SEO pages from content-admin backend
  */
 
-// Server-side: use CONTENT_ADMIN_URL (private, only on server, never localhost in prod)
-// Browser-side: always use the public production backend URL directly.
-const PRODUCTION_BACKEND_URL = 'https://extrahand-content-admin-backend.backend.extrahand.in';
-
-const CONTENT_ADMIN_URL =
-  typeof window === 'undefined'
-    // Server / build time: use private server env var, then production fallback
-    ? (process.env.CONTENT_ADMIN_URL || PRODUCTION_BACKEND_URL)
-    // Browser: always use production backend — never localhost
-    : PRODUCTION_BACKEND_URL;
+import { CONTENT_ADMIN_URL } from "@/lib/config/contentAdmin";
 
 export interface SeoPage {
   _id: string;

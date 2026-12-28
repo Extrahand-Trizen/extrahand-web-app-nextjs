@@ -61,7 +61,7 @@ export default function ReferralDashboardComponent({ className = '' }: { classNa
 
   const dash = dashRaw as any;
   const referralCode = dash?.referralCode ?? '';
-  const referralLink = `https://extrahand.in/signup?ref=${referralCode}`;
+  const referralLink = `${process.env.NEXT_PUBLIC_APP_URL}/signup?ref=${referralCode}`;
   const totalReferrals = dash?.totalReferrals ?? 0;
   const successfulReferrals = dash?.successfulReferrals ?? 0;
   const conversionRate = totalReferrals > 0 ? Math.round((successfulReferrals / totalReferrals) * 100) : 0;

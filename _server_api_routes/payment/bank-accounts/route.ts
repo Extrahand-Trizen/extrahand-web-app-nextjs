@@ -164,7 +164,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Call payment service
-    const paymentServiceUrl = process.env.PAYMENT_SERVICE_URL || "http://localhost:4003";
+    const paymentServiceUrl = process.env.PAYMENT_SERVICE_URL!;
     const apiGatewayUrl = process.env.API_GATEWAY_URL;
     const postCandidates = [
       ...getBankAccountPostCandidates(paymentServiceUrl),
@@ -175,7 +175,7 @@ export async function POST(request: NextRequest) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "X-Service-Auth": process.env.SERVICE_AUTH_TOKEN || "",
+        "X-Service-Auth": process.env.SERVICE_AUTH_TOKEN!,
         "X-Service-Name": "api-gateway",
         "X-User-Id": uid,
         ...(authHeader ? { Authorization: authHeader } : {}),
@@ -223,7 +223,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Call payment service
-    const paymentServiceUrl = process.env.PAYMENT_SERVICE_URL || "http://localhost:4003";
+    const paymentServiceUrl = process.env.PAYMENT_SERVICE_URL!;
     const apiGatewayUrl = process.env.API_GATEWAY_URL;
     const getCandidates = [
       ...getBankAccountGetCandidates(paymentServiceUrl),
@@ -234,7 +234,7 @@ export async function GET(request: NextRequest) {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
-        "X-Service-Auth": process.env.SERVICE_AUTH_TOKEN || "",
+        "X-Service-Auth": process.env.SERVICE_AUTH_TOKEN!,
         "X-Service-Name": "api-gateway",
         "X-User-Id": uid,
         ...(authHeader ? { Authorization: authHeader } : {}),
@@ -281,7 +281,7 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const paymentServiceUrl = process.env.PAYMENT_SERVICE_URL || "http://localhost:4003";
+    const paymentServiceUrl = process.env.PAYMENT_SERVICE_URL!;
     const apiGatewayUrl = process.env.API_GATEWAY_URL;
     const candidates = [
       ...getBankAccountDeleteCandidates(paymentServiceUrl, bankAccountId),
@@ -292,7 +292,7 @@ export async function DELETE(request: NextRequest) {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",
-        "X-Service-Auth": process.env.SERVICE_AUTH_TOKEN || "",
+        "X-Service-Auth": process.env.SERVICE_AUTH_TOKEN!,
         "X-Service-Name": "api-gateway",
         "X-User-Id": uid,
         ...(authHeader ? { Authorization: authHeader } : {}),
@@ -339,7 +339,7 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const paymentServiceUrl = process.env.PAYMENT_SERVICE_URL || "http://localhost:4003";
+    const paymentServiceUrl = process.env.PAYMENT_SERVICE_URL!;
     const apiGatewayUrl = process.env.API_GATEWAY_URL;
     const candidates = [
       ...getBankAccountSetDefaultCandidates(paymentServiceUrl, bankAccountId),
@@ -350,7 +350,7 @@ export async function PUT(request: NextRequest) {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
-        "X-Service-Auth": process.env.SERVICE_AUTH_TOKEN || "",
+        "X-Service-Auth": process.env.SERVICE_AUTH_TOKEN!,
         "X-Service-Name": "api-gateway",
         "X-User-Id": uid,
         ...(authHeader ? { Authorization: authHeader } : {}),
