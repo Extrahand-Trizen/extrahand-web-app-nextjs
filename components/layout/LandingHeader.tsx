@@ -93,6 +93,8 @@ const locationItems: Array<{
    { name: "Wanaparthy", slug: "wanaparthy", href: "/locations/wanaparthy" },
    { name: "Sircilla", slug: "sircilla", href: "/locations/sircilla" },
    { name: "Jadcherla", slug: "jadcherla", href: "/locations/jadcherla" },
+   { name: "Rajahmundry", slug: "rajahmundry", href: "/locations/rajahmundry" },
+   { name: "Kakinada", slug: "kakinada", href: "/locations/kakinada" },
 ];
 
 /** Strip role-specific suffix from CMS labels: poster → no "Services", tasker → no "Tasks". */

@@ -490,6 +490,58 @@ export const cities: Record<string, CityInfo> = {
       },
    },
 
+   rajahmundry: {
+      name: "Rajahmundry",
+      state: "Andhra Pradesh",
+      slug: "rajahmundry",
+      description:
+         "Find trusted local helpers in Rajahmundry for repairs, cleaning, moving, and everyday tasks.",
+      longDescription:
+         "ExtraHand helps Rajahmundry residents find local professionals for home maintenance, cleaning, moving, and other everyday services.",
+      population: "0.3M+",
+      // TODO: replace the four zeros below with real figures before going live
+      activeTasks: 0,
+      activeTaskers: 0,
+      avgRating: 0,
+      completedTasks: 0,
+      neighborhoods: [
+         "Danavaipeta",
+         "Innespeta",
+         "Morampudi",
+         "Lalacheruvu",
+      ],
+      coordinates: {
+         lat: 17.0005,
+         lng: 81.804,
+      },
+   },
+
+   kakinada: {
+      name: "Kakinada",
+      state: "Andhra Pradesh",
+      slug: "kakinada",
+      description:
+         "Connect with local helpers in Kakinada for home services, repairs, cleaning, moving, and more.",
+      longDescription:
+         "ExtraHand connects Kakinada residents with local professionals for home repairs, cleaning, moving, and everyday services.",
+      population: "0.3M+",
+      // TODO: replace the four zeros below with real figures before going live
+      activeTasks: 0,
+      activeTaskers: 0,
+      avgRating: 0,
+      completedTasks: 0,
+      neighborhoods: [
+         "Bhanugudi",
+         "Jagannaickpur",
+         "Suryaraopeta",
+         "Ramanayyapeta",
+      ],
+      coordinates: {
+         lat: 16.9891,
+         lng: 82.2475,
+      },
+   },
+
    pune: {
       name: "Pune",
       state: "Maharashtra",
